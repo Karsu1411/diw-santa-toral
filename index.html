@@ -23,6 +23,7 @@
     <link rel="stylesheet" href="css/estilos.css" />
     <!-- Icono de la pestaña: el cuadrado de nuestra marca -->
     <link rel="icon" href="img/icono/favicon.svg" type="image/svg+xml" />
+    <script src="js/menu.js" defer></script>
   </head>
 
   <body id="arriba">
@@ -36,8 +37,20 @@
 
     <!-- MENÚ (paso 4): zona «menu» del grid, con display: flex en el ul. aria-current="page" va en el enlace de la página en la que estamos y es lo que la marca como activa. Si añadís una página al menú, añadid su li en todas las páginas y en plantilla.html -->
     <nav class="menu" aria-label="Menú principal">
-      <ul>
-        <li><a href="index.html" aria-current="page">Inicio</a></li>
+      <button
+        class="menu_boton"
+        type="button"
+        aria-label="Abrir menú"
+        aria-expanded="false"
+        aria-controls="menu-principal"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <ul id="menu-principal">
+        <li><a href="index.html">Inicio</a></li>
         <li><a href="fotos.html">Fotos</a></li>
         <li><a href="nosotros.html">Nosotros</a></li>
         <li><a href="contacto.html">Contacto</a></li>

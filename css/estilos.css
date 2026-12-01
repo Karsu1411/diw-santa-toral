@@ -321,10 +321,27 @@ body {
    Para añadir una página al menú, añadid su <li> en TODAS las páginas y en
    plantilla.html (paso 8: el menú tiene que ser igual en todas).
    ========================================================================== */
-.menu {
-  display: flex;
-  justify-content: flex-end;
+.menu_boton {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
   align-items: center;
+  gap: 6px;
+  width: 44px;
+  height: 44px;
+  padding: 8px;
+  border: 1px solid var(--color-linea-suave);
+  border-radius: 8px;
+  background-color: var(--color-fondo);
+  cursor: pointer;
+}
+
+.menu_boton span {
+  display: block;
+  width: 24px;
+  height: 3px;
+  border-radius: 3px;
+  background-color: var(--color-primario);
 }
 
 .menu ul {
@@ -1222,13 +1239,45 @@ tfoot td {
 
   /* Menú a lo ancho con space-between */
   .menu {
+    position: relative;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
     padding-top: var(--espacio-1-5);
   }
 
+  .menu_boton {
+    display: flex;
+  }
   .menu ul {
-    justify-content: space-between;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
     gap: 0;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    z-index: 100;
+    width: 200px;
+    padding: var(--espacio-2);
+    margin: 0;
+    background-color: var(--color-fondo);
+    border: 1px solid var(--color-linea-suave);
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgb(0 0 0 / 12%);
+  }
+  /* el menu aparece cuando se pulsa el boton*/
+  .menu ul.menu--abierto {
+    display: flex;
+  }
+
+  .menu ul li {
     width: 100%;
+  }
+
+  .menu ul a {
+    align-items: flex-start;
+    padding-inline: var(--espacio-2);
   }
 
   .principal {

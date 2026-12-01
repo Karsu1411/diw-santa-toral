@@ -2,7 +2,7 @@
 
 Práctica de maquetación web (UT1) de **Diseño de Interfaces Web**: la web **Viajes & Wallpapers**, con fondos de pantalla de Japón, China, Colombia, Perú y España. Grupo: Asier Toral, Santiago Santa y Julinho Ghair.
 
-**Contenido:** [Estructura del proyecto](#-estructura-del-proyecto) · [Empezar desde cero (VS Code)](#-empezar-desde-cero-vs-code) · [Reglas](#-reglas) · [Flujo de cada tarea](#-flujo-de-cada-tarea) · [Créditos de las imágenes](#-créditos-de-las-imágenes)
+**Contenido:** [Estructura del proyecto](#-estructura-del-proyecto) · [Empezar desde cero (VS Code)](#-empezar-desde-cero-vs-code) · [Cómo trabajamos](#-cómo-trabajamos) · [Flujo de cada tarea](#-flujo-de-cada-tarea) · [Créditos de las imágenes](#-créditos-de-las-imágenes)
 
 ---
 
@@ -99,7 +99,7 @@ Abre `index.html` y pulsa **Go Live** abajo a la derecha, en la barra de estado 
 
 ### 6. Trabajar en una tarea desde VS Code
 
-Todo cambio va en su rama y entra en `main` por pull request ([Reglas](#-reglas)): GitHub no acepta subir nada directamente a `main`. Estos son los pasos del [Flujo de cada tarea](#-flujo-de-cada-tarea), hechos desde la interfaz de VS Code:
+Todo cambio va en su rama; cuando la web se ve bien, la fusionas tú mismo en `main`, sin esperar aprobación ([Cómo trabajamos](#-cómo-trabajamos)). Estos son los pasos del [Flujo de cada tarea](#-flujo-de-cada-tarea), hechos desde la interfaz de VS Code:
 
 | Paso | En VS Code | En terminal |
 |---|---|---|
@@ -108,11 +108,12 @@ Todo cambio va en su rama y entra en `main` por pull request ([Reglas](#-reglas)
 | **Hacer los cambios** | Edita y guarda. En Source Control aparece cada archivo cambiado bajo **Changes** (Cambios); al hacer clic en uno ves qué has cambiado. | `git status` |
 | **Guardar (commit)** | Escribe en la caja **Message** (Mensaje) qué cambia, en presente: «Añade el menú en móvil». Pulsa **Commit** (Confirmar). Si VS Code pregunta si quieres incluir todos los cambios, responde **Yes** (Sí). | `git add .` y `git commit -m "Añade el menú en móvil"` |
 | **Publicar la rama** | Pulsa **Publish Branch** (Publicar rama) en Source Control. Los commits siguientes de esa rama se suben con **Sync Changes** (Sincronizar cambios). | `git push -u origin menu-movil` (después, `git push`) |
-| **Abrir el pull request** | En GitHub, en la página del repo, aparece el aviso **Compare & pull request**: sigue los pasos 7 a 9 del [flujo](#-flujo-de-cada-tarea). | `gh pr create` (si tienes GitHub CLI) |
+| **Traer `main` a tu rama** | Ponte al día en `main` (primera fila), vuelve a tu rama desde la barra de estado y en Source Control → `···` → **Branch** → **Merge...** (Rama → Combinar rama...) elige `main`. Si hay conflictos, resuélvelos en tu rama y comprueba la web en el navegador. | `git switch main`, `git pull`, `git switch menu-movil` y `git merge main` |
+| **Fusionar en `main`** | Cambia a `main` en la barra de estado → Source Control → `···` → **Branch** → **Merge...** → elige tu rama → **Sync Changes**. Es el paso 9 del [flujo](#-flujo-de-cada-tarea). | `git switch main`, `git merge menu-movil` y `git push` |
 
-### 7. Después de que se fusione tu pull request
+### 7. Después de fusionar
 
-Vuelve a `main` y trae lo fusionado: clic en `⎇ menu-movil` en la barra de estado → elige `main` → Source Control → `···` → **Pull**. La rama de GitHub se borra sola al fusionar; la tuya local puedes borrarla en Source Control → `···` → **Branch** → **Delete Branch...** (Rama → Eliminar rama...). Es el paso 10 del [flujo](#-flujo-de-cada-tarea).
+Borra la rama, que ya no hace falta: en Source Control → `···` → **Branch** → **Delete Branch...** (Rama → Eliminar rama...) para la local y **Delete Remote Branch...** (Eliminar rama remota...) para la de GitHub. Al fusionar sin pull request, GitHub no la borra solo. Es el paso 10 del [flujo](#-flujo-de-cada-tarea).
 
 ### 8. Errores típicos del principio
 
@@ -120,24 +121,25 @@ Vuelve a `main` y trae lo fusionado: clic en `⎇ menu-movil` en la barra de est
 |---|---|
 | **No aparece «Git: Clone» o Source Control dice *Download Git*** | VS Code no encuentra Git. Instálalo (paso 1) y cierra y abre VS Code. |
 | **Pide usuario y contraseña** | GitHub ya no acepta la contraseña de tu cuenta. Cancela y deja que VS Code inicie sesión con el navegador (paso 4). Si aun así insiste, en terminal: `gh auth login` (GitHub CLI) o crea un token en GitHub → Settings → Developer settings. |
-| **GitHub rechaza el push a `main`** (*protected branch*) | Es lo esperado: `main` está protegida. Crea una rama desde donde estás (barra de estado → **Create new branch...**), publícala y abre el pull request. Más casos en el desplegable «🆘 Si algo sale mal», más abajo. |
+| **GitHub rechaza el push a `main`** (*rejected*, *non-fast-forward*) | Alguien ha fusionado antes que tú. Haz **Pull** en `main`, resuelve los conflictos si los hay, comprueba la web y vuelve a subir. Nunca con `--force`. Más casos en el desplegable «🆘 Si algo sale mal», más abajo. |
 | **Conflicto al actualizar** | VS Code marca los archivos en conflicto en **Merge Changes** y, dentro del archivo, ofrece **Accept Current Change**, **Accept Incoming Change** o **Accept Both Changes**. Decide con el compañero qué se queda, guarda y haz commit. Más detalle en «🆘 Si algo sale mal», más abajo. |
 
 ---
 
-## 📌 Reglas
+## 📌 Cómo trabajamos
 
-1. Nunca se trabaja directamente en `main`: cada cambio, también los pequeños (un texto, un color, una foto), va en su rama.
-2. Todo entra en `main` por pull request aprobado por otro compañero. GitHub lo exige: `main` está protegida y no acepta pushes directos.
-3. Nunca `git push --force`. Si algo falla, se pregunta al grupo.
-4. Cada uno trabaja en sus archivos. Lo compartido (`:root`, estructura base) lo toca una sola persona.
-5. No se suben imágenes sin optimizar (WebP, menos de 300 KB) ni configuración del editor.
+1. **Una rama por persona y por tarea**, con nombre descriptivo: `santi-contacto`, `asier-galeria-peru`… Nunca se trabaja directamente en `main`, tampoco para cambios pequeños.
+2. **Antes de empezar, `git pull` en `main`.** Antes de fusionar, se trae `main` a la rama propia (`git merge main`) y los conflictos se resuelven allí, no en `main`.
+3. **Se comprueba que la web abre bien en el navegador y se fusiona directamente en `main`**, sin esperar aprobación. Abrir un pull request es opcional, y quien lo abre puede fusionarlo él mismo.
+4. **Cada persona toca sus propios archivos o carpetas**, que se reparten al empezar. Lo compartido (`:root`, estructura base) lo toca una sola persona.
+5. **Prohibido `git push --force` en `main`.** GitHub también lo bloquea. Si algo falla, se pregunta al grupo.
+6. No se suben imágenes sin optimizar (WebP, menos de 300 KB) ni configuración del editor.
 
 ---
 
 ## 🔄 Flujo de cada tarea
 
-Todos los cambios, grandes o pequeños, siguen estos pasos: siempre con tu rama y tu pull request.
+Todos los cambios, grandes o pequeños, siguen estos pasos: siempre con tu rama.
 
 **1. Ponerse al día.** Antes de empezar nada, trae lo último de `main`:
 ```bash
@@ -168,18 +170,31 @@ git commit -m "Añade la barra de navegación"
 git push -u origin nombre-tarea
 ```
 
-**7. Abrir el pull request.** En GitHub aparecerá el botón **Compare & pull request**. Describe el cambio y elige a un compañero en **Reviewers**.
-
-**8. Revisión.** El compañero mira el cambio en **Files changed** y lo aprueba con **Review changes → Approve**.
-
-**9. Fusionar.** Quien abrió el pull request pulsa **Merge pull request**.
-
-**10. Limpiar en local.** Vuelve a `main`, trae lo fusionado y borra la rama:
+**7. Traer `main` a tu rama.** Así los conflictos aparecen en tu rama y se resuelven allí:
 ```bash
 git switch main
 git pull
-git branch -d nombre-tarea
+git switch nombre-tarea
+git merge main
 ```
+
+**8. Comprobar.** Abre la web en el navegador y revisa que todo se ve bien, también lo que acabas de traer de `main`.
+
+**9. Fusionar en `main`.** Sin esperar aprobación:
+```bash
+git switch main
+git merge nombre-tarea
+git push
+```
+
+**10. Limpiar.** Borra la rama en local y en GitHub:
+```bash
+git branch -d nombre-tarea
+git push origin --delete nombre-tarea
+```
+
+> [!NOTE]
+> Si prefieres un pull request (por ejemplo, para que alguien vea el cambio), ábrelo con **Compare & pull request** tras el paso 6 y, después del paso 8, fusiónalo tú mismo con **Merge pull request**. No hace falta aprobación.
 
 > [!TIP]
 > Si no sabes en qué estado estás, `git status` casi siempre lo explica.
@@ -210,8 +225,7 @@ git merge main
 | Situación | Qué hacer |
 |---|---|
 | He hecho cambios en `main` sin querer (sin commit) | `git switch -c nombre-rama`: los cambios se van a la rama nueva. |
-| He hecho commit en `main` sin querer | `git switch -c nombre-rama` para llevarte el commit a una rama y abre el pull request desde ahí. Tu `main` local se queda por delante de GitHub: avisa al grupo antes de arreglarlo. |
-| GitHub rechaza mi push a `main` | Es la protección de `main`: sube tu trabajo a una rama y abre un pull request. |
+| He hecho commit en `main` sin querer | Si la web se ve bien, `git pull` y `git push`. Si no, `git switch -c nombre-rama` para llevarte el commit a una rama y sigue el flujo desde ahí; tu `main` local se queda por delante de GitHub: avisa al grupo antes de arreglarlo. |
 | El push es rechazado | `git pull` y luego `git push`. |
 | Hay un conflicto | Abre el archivo, decide con tu compañero qué se queda, borra las marcas `<<<<<<<`, `=======` y `>>>>>>>`, y haz `git add` + `git commit`. Para cancelar: `git merge --abort`. |
 
@@ -222,10 +236,10 @@ git merge main
 
 <br>
 
-- **`main` es la versión buena**: la que se entrega. Solo cambia cuando se fusiona un pull request revisado.
+- **`main` es la versión buena**: la que se entrega. Solo cambia cuando alguien fusiona su rama, ya comprobada en el navegador.
 - **Una rama es una copia paralela** que nace de `main` en el momento de crearla. Lo que hagas en ella no afecta a `main` ni a los demás.
 - **Por eso se hace `git pull` antes de crearla**: para que nazca de la versión más reciente y no de una antigua.
-- **El pull request es una propuesta**: "quiero meter estos cambios en `main`". Otro compañero lo revisa antes de que entre.
+- **El pull request es opcional**: una forma de enseñar el cambio antes de meterlo en `main`. No necesita aprobación y lo puede fusionar quien lo abre.
 - **Tras la fusión la rama ya no hace falta**: su trabajo vive en `main`, y se borra.
 
 ```mermaid
